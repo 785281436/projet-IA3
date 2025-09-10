@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composants de Cartes de Tarification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 1.25rem;
+            min-height: 100vh;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.875rem;
+            justify-content: center;
+            max-width: 75rem;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            width: 100%;
+            max-width: 21.875rem;
+            background-color: #fff;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.1);
+            padding: 1.875rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-0.3125rem);
+            box-shadow: 0 0.5rem 1.875rem rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            border: 0.125rem solid #007bff;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: "Populaire";
+            position: absolute;
+            top: 1.25rem;
+            right: -1.875rem;
+            background: #007bff;
+            color: white;
+            padding: 0.3125rem 2.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.625rem;
+        }
+
+        .card-price {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 0.3125rem;
+        }
+
+        .card-period {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1.875rem;
+        }
+
+        .card-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.875rem;
+            text-align: left;
+        }
+
+        .card-features li {
+            padding: 0.75rem 0;
+            border-bottom: 0.0625rem solid #eee;
+            position: relative;
+            padding-left: 1.875rem;
+            color: #555;
+        }
+
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+
+        .card-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .card-features li.unavailable::before {
+            content: "✗";
+            color: #dc3545;
+        }
+
+        .card-features li.unavailable {
+            opacity: 0.6;
+        }
+
+        .card-button {
+            width: 100%;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 0.9375rem 1.875rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.0625rem;
+        }
+
+        .card-button:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-0.125rem);
+            box-shadow: 0 0.25rem 0.9375rem rgba(0, 123, 255, 0.3);
+        }
+
+        .card-button:active {
+            transform: translateY(0);
+        }
+
+        .card-button.secondary {
+            background: linear-gradient(135deg, #6c757d, #545b62);
+        }
+
+        .card-button.secondary:hover {
+            background: linear-gradient(135deg, #545b62, #3d4043);
+        }
+
+        .card-button.premium {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .card-button.premium:hover {
+            background: linear-gradient(135deg, #e0a800, #d39e00);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 48rem) {
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.25rem;
+            }
+            
+            .pricing-card {
+                max-width: 100%;
+                padding: 1.25rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 30rem) {
+            body {
+                padding: 0.625rem;
+            }
+            
+            .pricing-card {
+                padding: 1rem;
+            }
+            
+            .card-title {
+                font-size: 1.25rem;
+            }
+            
+            .card-price {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cards-container">
+        <!-- Carte Basic -->
+        <div class="pricing-card">
+            <h2 class="card-title">Plan Basic</h2>
+            <div class="card-price">6 500 FCFA</div>
+            <div class="card-period">/mois</div>
+            
+            <ul class="card-features">
+                <li>1 GB de stockage</li>
+                <li>Support de base</li>
+                <li>Toutes les fonctionnalités principales</li>
+                <li class="unavailable">Support prioritaire</li>
+                <li class="unavailable">API avancée</li>
+            </ul>
+            
+            <button class="card-button secondary">Commencer l'essai</button>
+        </div>
+
+        <!-- Carte Pro (Populaire) -->
+        <div class="pricing-card featured">
+            <h2 class="card-title">Plan Pro</h2>
+            <div class="card-price">$19.99</div>
+            <div class="card-period">/month</div>
+            
+            <ul class="card-features">
+                <li>10 GB de stockage</li>
+                <li>Support prioritaire</li>
+                <li>Toutes les fonctionnalités principales</li>
+                <li>API avancée</li>
+                <li>Analytics détaillés</li>
+            </ul>
+            
+            <button class="card-button">Commencer l'essai</button>
+        </div>
+
+        <!-- Carte Premium -->
+        <div class="pricing-card">
+            <h2 class="card-title">Plan Premium</h2>
+            <div class="card-price">$39.99</div>
+            <div class="card-period">/month</div>
+            
+            <ul class="card-features">
+                <li>100 GB de stockage</li>
+                <li>Support 24/7</li>
+                <li>Toutes les fonctionnalités principales</li>
+                <li>API avancée</li>
+                <li>Analytics détaillés</li>
+                <li>Intégrations personnalisées</li>
+            </ul>
+            
+            <button class="card-button premium">Commencer l'essai</button>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour créer une carte de tarification réutilisable
+        function createPricingCard(config) {
+            const card = document.createElement('div');
+            card.className = `pricing-card ${config.featured ? 'featured' : ''}`;
+            
+            const featuresList = config.features.map(feature => 
+                `<li class="${feature.unavailable ? 'unavailable' : ''}">${feature.text}</li>`
+            ).join('');
+            
+            card.innerHTML = `
+                <h2 class="card-title">${config.title}</h2>
+                <div class="card-price">${config.price}</div>
+                <div class="card-period">${config.period}</div>
+                
+                <ul class="card-features">
+                    ${featuresList}
+                </ul>
+                
+                <button class="card-button ${config.buttonClass || ''}" onclick="${config.onClick || 'alert("Fonctionnalité à implémenter")'}">
+                    ${config.buttonText}
+                </button>
+            `;
+            
+            return card;
+        }
+
+        // Exemple d'utilisation de la fonction pour ajouter une nouvelle carte
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration pour une nouvelle carte
+            const customCardConfig = {
+                title: "Plan Entreprise",
+                price: "$99.99",
+                period: "/month",
+                featured: false,
+                features: [
+                    { text: "Stockage illimité" },
+                    { text: "Support dédié" },
+                    { text: "Toutes les fonctionnalités" },
+                    { text: "API complète" },
+                    { text: "Analytics avancés" },
+                    { text: "Intégrations personnalisées" },
+                    { text: "Formation incluse" }
+                ],
+                buttonText: "Nous contacter",
+                buttonClass: "secondary",
+                onClick: "alert('Contactez-nous pour plus d\\'informations')"
+            };
+
+            // Ajouter la carte personnalisée (décommentez pour l'utiliser)
+            // const customCard = createPricingCard(customCardConfig);
+            // document.querySelector('.cards-container').appendChild(customCard);
+        });
+    </script>
+</body>
+</html>
